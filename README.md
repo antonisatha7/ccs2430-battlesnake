@@ -62,3 +62,18 @@ battlesnake play -W 11 -H 11 --name 'JavaScript Starter Project' --url http://lo
 Continue with the [Battlesnake Quickstart Guide](https://docs.battlesnake.com/quickstart) to customize and improve your Battlesnake's behavior.
 
 **Note:** To play games on [play.battlesnake.com](https://play.battlesnake.com) you'll need to deploy your Battlesnake to a live web server OR use a port forwarding tool like [ngrok](https://ngrok.com/) to access your server locally.
+
+## Code Quality & Formatting
+
+This project uses EditorConfig, Prettier (default options), and ESLint (`eslint-config-prettier`, `eslint-plugin-sonarjs`, `eslint-plugin-unicorn`, and `eslint-plugin-eslint-comments`).
+
+```sh
+npm run format
+npm run lint
+```
+
+## Team Workflow
+
+- Requirements are tracked on the linked GitHub Project Board with automated workflows (`Item added`, `Item closed`, `Auto-add`).
+- All changes are developed on feature branches and merged into `main` through peer-reviewed Pull Requests using `.github/pull_request_template.md`.
+- Releases are documented in `CHANGELOG.md` following Semantic Versioning.
