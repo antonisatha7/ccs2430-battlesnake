@@ -1,8 +1,8 @@
 const DIRECTIONS = [
-  { direction: 'up', deltaX: 0, deltaY: 1 },
-  { direction: 'down', deltaX: 0, deltaY: -1 },
-  { direction: 'left', deltaX: -1, deltaY: 0 },
-  { direction: 'right', deltaX: 1, deltaY: 0 },
+  { direction: "up", deltaX: 0, deltaY: 1 },
+  { direction: "down", deltaX: 0, deltaY: -1 },
+  { direction: "left", deltaX: -1, deltaY: 0 },
+  { direction: "right", deltaX: 1, deltaY: 0 },
 ];
 
 function getNextPosition(head, moveOption) {
@@ -29,8 +29,8 @@ function isTailStacked(body) {
   if (body.length < 2) {
     return false;
   }
-  const tail = body[body.length - 1];
-  const beforeTail = body[body.length - 2];
+  const tail = body.at(-1);
+  const beforeTail = body.at(-2);
   return isSamePosition(tail, beforeTail);
 }
 
@@ -100,7 +100,7 @@ function chooseBestMove(gameState) {
   }
 
   if (validMoves.length === 0) {
-    return 'up';
+    return "up";
   }
 
   const safeMoves = validMoves.filter(
@@ -113,10 +113,7 @@ function chooseBestMove(gameState) {
   }
 
   let bestMove = candidateMoves[0];
-  let shortestDistance = getClosestFoodDistance(
-    bestMove.position,
-    board.food,
-  );
+  let shortestDistance = getClosestFoodDistance(bestMove.position, board.food);
 
   for (const candidate of candidateMoves) {
     const distance = getClosestFoodDistance(candidate.position, board.food);
@@ -129,7 +126,7 @@ function chooseBestMove(gameState) {
   return bestMove.direction;
 }
 
-module.exports = {
+export {
   calculateManhattanDistance,
   chooseBestMove,
   getClosestFoodDistance,
